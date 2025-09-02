@@ -3,37 +3,29 @@ const app = express();//cria uma instância do Express
 const PORT = 8081;
 const fs = require("fs");//modulo fs para interagir com os arquivos
 
-app.get("/livros", (req, res) => {
+app.get("/produtos/:paginas", (req, res) => {
 
     try {
-        const { titulo } = req.query;
-        const { autor } = req.query;
-        const { ano } = req.query;
-        const data = fs.readFileSync('./livros.json', 'utf-8');
-        let livros = JSON.parse(data);//conversão do json em objeto javascript
+        const { paginas } = req.params;
+        let pagina;
+        const data = fs.readFileSync('./produtos.json', 'utf-8');
+        let produtos = JSON.parse(data);//conversão do json em objeto javascript
 
-        //filtar o titulo dos livros
-        if (titulo) {
-            livros = livros.filter(
-                livro => livro.titulo.toLowerCase()
-                    .includes(titulo.toLowerCase()));
+        if (paginas == 1) {
+            pagina = produtos.slice(0,10);
+            
+        } else if (paginas == 2) {
+            pagina = produtos.slice(10,20);
+            
+        } else if (paginas == 3) {
+            pagina = produtos.slice(20,30);
+            
+        } else {
+            return res.status(404).json("404: Página não encontrada!")
+        }
 
-        };
-        //filtrar o autor dos livros
-        if (autor) {
-            livros = livros.filter(
-                livro => livro.autor.toLowerCase()
-                    .includes(autor.toLowerCase()));
 
-        };
-        //filtrar o ano dos livros
-        if (ano) {
-            livros = livros.filter(
-                livro => livro.ano === ano);
-
-        };
-
-        res.status(200).json(livros);
+        res.status(200).json(pagina);
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON");
