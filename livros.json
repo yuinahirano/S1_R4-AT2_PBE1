@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "titulo": "Percy Jackson: O Mar de Monstros",
+        "autor": "Rick Riordan",
+        "ano": "2006"
+    },
+    {
+        "id": 2,
+        "titulo": "A cantiga dos pássaros e das serpentes",
+        "autor": "Suzanne Collins",
+        "ano": "2020"
+    },
+    {
+        "id": 3,
+        "titulo": "1984",
+        "autor": "George Orwell",
+        "ano": "1949"
+    },
+    {
+        "id": 4,
+        "titulo": "O Pequeno Príncipe   ",
+        "autor": "Antoine de Saint-Exupéry",
+        "ano": "1943"
+    },
+    {
+        "id": 5,
+        "titulo": "Um perfeito cavalheiro: O livro de Benedict",
+        "autor": "Julia Quinn",
+        "ano": "2014"
+    },
+    {
+        "id": 6,
+        "titulo": "Jogos Vorazes",
+        "autor": "Suzanne Collins",
+        "ano": "2008"
+    },
+    {
+        "id": 7,
+        "titulo": "Jogos Vorazes: Em chamas",
+        "autor": "Suzanne Collins",
+        "ano": "2009"
+    }
+]
