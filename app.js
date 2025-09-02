@@ -11,17 +11,20 @@ app.get("/produtos/:paginas", (req, res) => {
         const data = fs.readFileSync('./produtos.json', 'utf-8');
         let produtos = JSON.parse(data);//conversão do json em objeto javascript
 
+        //se a pagina for 1, então mostrar produtos entre o array 0 e 10
         if (paginas == 1) {
             pagina = produtos.slice(0,10);
             
         } else if (paginas == 2) {
-            pagina = produtos.slice(10,20);
+            pagina = produtos.slice(10,20);//se a pagina for 2, então mostrar produtos entre o array 11 e 20
             
         } else if (paginas == 3) {
-            pagina = produtos.slice(20,30);
+            pagina = produtos.slice(20,30); //se a pagina for 3, então mostrar produtos entre o array 21 e 30
+
             
         } else {
-            return res.status(404).json("404: Página não encontrada!")
+            //caso não for nenhum dos casos, dar erro 404, como pagina nao encontrada
+            return res.status(404).json("404:Página não encontrada!")
         }
 
 
