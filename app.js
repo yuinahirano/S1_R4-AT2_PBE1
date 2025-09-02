@@ -3,24 +3,20 @@ const app = express();//cria uma instância do Express
 const PORT = 8081;
 const fs = require("fs");//modulo fs para interagir com os arquivos
 
-app.get("/usuarios", (req, res) => {
+app.get("/eventos", (req, res) => {
 
     try {
-        const { nome } = req.query;
-        const data = fs.readFileSync('./usuarios.json', 'utf-8');
-        let usuarios = JSON.parse(data);//conversão do json em objeto javascript
+        const { dataEvento } = req.query;
+        const data = fs.readFileSync('./eventos.json', 'utf-8');
+        let eventos = JSON.parse(data);//conversão do json em objeto javascript
 
-        //filtro dos nomes, independente de ser maiuscula ou minuscula, não necessariamente pega o começo das palavras
-        if (nome) {
-            usuarios = usuarios.filter(
-                usuario =>
-                    usuario.nome.toLowerCase()
-                        .includes(nome.toLowerCase())
-            )
+        //filtro das datas, data menor e igual
+        if (dataEvento) {
+            eventos = eventos.filter(evento => evento.data <= dataEvento);
+
         };
 
-        res.status(200).json(usuarios);
-
+        res.status(200).json(eventos);
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON");

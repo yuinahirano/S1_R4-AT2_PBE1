@@ -1,0 +1,27 @@
+[
+    {
+        "id":1,
+        "nome":"Dia da Bailarina",
+        "data":"2025-09-01"
+    },
+    {
+        "id":2,
+        "nome":"Casamento",
+        "data":"2025-11-21"
+    },
+    {
+        "id":3,
+        "nome":"Aniversário Angela",
+        "data":"2026-06-30"
+    },
+    {
+        "id":4,
+        "nome":"Festa de Debutante",
+        "data":"2025-11-18"
+    },
+    {
+        "id":5,
+        "nome":"Casamento Sabrina",
+        "data":"2028-08-04"
+    }
+]
