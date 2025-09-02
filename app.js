@@ -12,7 +12,7 @@ app.get("/livros", (req, res) => {
         const data = fs.readFileSync('./livros.json', 'utf-8');
         let livros = JSON.parse(data);//conversão do json em objeto javascript
 
-        //filtro o titulo dos livros
+        //filtar o titulo dos livros
         if (titulo) {
             livros = livros.filter(
                 livro => livro.titulo.toLowerCase()
