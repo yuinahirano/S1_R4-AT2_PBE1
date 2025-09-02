@@ -3,9 +3,12 @@ const app = express();//cria uma instância do Express
 const PORT = 8081;
 const fs = require("fs");//modulo fs para interagir com os arquivos
 
+app.get("/produtos", (req, res) => {
+
 //trycatch para capturar falhas
 try {
-    const data = fs.readFileSync('./usuarios.json', 'utf-8');//ler arquivos do sistema de arquivos de forma síncrona
+    const data = fs.readFileSync('./usuarios.json', 'utf-8');
+
     let produtos = JSON.parse(data);//conversão do json em objeto javascript
     res.status(200).json(usuarios);
 
@@ -14,6 +17,8 @@ try {
     console.error("Erro ao ler o arquivo JSON");
     res.status(500).send("Erro interno no servidor")
 }
+});
+
 
 app.listen(PORT, () => {
     console.log(`Servidor rodando em HTTP://localhost:${PORT}`)
