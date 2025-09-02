@@ -1,0 +1,27 @@
+[
+    {
+        "id": 1,
+        "nome": "Fernanda Yuina",
+        "email": "yuinahirano@gmail.com"
+    },
+    {
+        "id": 2,
+        "nome": "Angela Barbosa",
+        "email": "angela.soares@gmail.com"
+    },
+    {
+        "id": 3,
+        "nome": "Sabrina Dragoneti",
+        "email": "sabrina.dragoneti@gmail.com"
+    },
+    {
+        "id": 4,
+        "nome": "Livia Caetano",
+        "email": "livia.caetano@gmail.com"
+    },
+    {
+        "id": 5,
+        "nome": "Bruno Navarro",
+        "email": "bruno.nvr@gmail.com"
+    }
+]
