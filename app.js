@@ -7,7 +7,7 @@ app.get("/usuarios", (req, res) => {
 //trycatch para capturar falhas
 try {
     const data = fs.readFileSync('./usuarios.json', 'utf-8');//ler arquivos do sistema de arquivos de forma síncrona
-    let produtos = JSON.parse(data);//conversão do json em objeto javascript
+    let usuarios = JSON.parse(data);//conversão do json em objeto javascript
     res.status(200).json(usuarios);
 
 
