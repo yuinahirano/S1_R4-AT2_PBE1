@@ -10,7 +10,7 @@ app.get("/usuarios", (req, res) => {
         const data = fs.readFileSync('./usuarios.json', 'utf-8');
         let usuarios = JSON.parse(data);//conversão do json em objeto javascript
 
-        //filtro dos nomes, independente de ser maiuscula ou minuscula
+        //filtro dos nomes, independente de ser maiuscula ou minuscula, não necessariamente pega o começo das palavras
         if (nome) {
             usuarios = usuarios.filter(
                 usuario =>
